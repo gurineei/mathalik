@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATHalik</title>
+    <link rel="stylesheet" href="home.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="icon" type="image/png" href="malog.png">
+</head>
+<body>
+
+    <header>
+        <a href="home.html"> 
+        <img src="logo2.png" alt="MATHalik" width="150px" height="60px">
+        </a>
+        <nav>
+            <a href="home.html" class="active">Home</a>
+            <a href="library.html">Reviewer Library</a>
+            <a href="quiz.html">Mock Quiz</a>
+            <a href="contact.html">Contact Support</a>
+        </nav>
+    </header>
+
+   
+    <main>
+        <section class="hero">
+
+            <div class="hero-text">
+                <h1 class="slogan">Mathalik Kong Kaibigan</h1>
+
+                <p class="tagline">
+                    Learn smarter. Practice better. Track your progress.
+                </p>
+
+                <p class="description">
+                    Mathalik helps secondary level students understand key mathematical
+                    concepts through interactive reviewers and mock quizzes with instant feedback.
+                </p>
+
+                <div class="auth-buttons">
+                    <button onclick="showModal('signin')">Sign In</button>
+                    <button onclick="showModal('login')">Log In</button>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="features">
+            <h2>Explore Mathalik</h2>
+                <div class="feature-cards">
+
+                    <a href="library.html" class="card">
+                        Reviewer Library
+                        <p>Study Algebra, Geometry, Trigonometry and Basic Physics lessons.</p>
+                    </a>
+
+                    <a href="/quiz/quiz.html" class="card">
+                        Mock Quiz
+                        <p>Answer practice questions and get instant explanations.</p>
+                    </a>
+
+                    <a href="contact.html" class="card">
+                        Contact Support
+                        <p>Send feedback or report issues anytime.</p>
+                    </a>
+                </div>
+        </section>
+        <section class="statistics">
+            <h2>Why Choose Mathalik?</h2>
+            <div class="stats-container">
+                <div class="stat">
+                    <h3>4</h3>
+                    <p>Math Subjects</p>
+                </div>
+                <div class="stat">
+                    <h3>12</h3>
+                    <p>Practice Quizzes</p>
+                </div>
+                <div class="stat">
+                    <h3>60+</h3>
+                    <p>Practice Questions</p>
+                </div>
+                <div class="stat">
+                    <h3>100%</h3>
+                    <p>Instant Feedback</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="subjects">
+            <h2>Explore Our Subjects</h2>
+            <div class="subjects-grid">
+                <div class="subject-card">
+                    <div class="subject-icon icon-algebra"></div>
+                    <h3>Algebra</h3>
+                    <p>Master equations, polynomials, and algebraic manipulations with 3 difficulty levels.</p>
+                    <a href="library.html" class="subject-link">Learn More →</a>
+                </div>
+                <div class="subject-card">
+                    <div class="subject-icon icon-geometry"></div>
+                    <h3>Geometry</h3>
+                    <p>Explore shapes, proofs, and analytical geometry concepts progressively.</p>
+                    <a href="library.html" class="subject-link">Learn More →</a>
+                </div>
+                <div class="subject-card">
+                    <div class="subject-icon icon-trigonometry"></div>
+                    <h3>Trigonometry</h3>
+                    <p>Understand angles, identities, and trigonometric functions step by step.</p>
+                    <a href="library.html" class="subject-link">Learn More →</a>
+                </div>
+                <div class="subject-card">
+                    <div class="subject-icon icon-physics"></div>
+                    <h3>Physics</h3>
+                    <p>Apply mathematical concepts to real-world physics problems and scenarios.</p>
+                    <a href="library.html" class="subject-link">Learn More →</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="learning-path">
+            <h2>Your Learning Journey</h2>
+            <div class="path-container">
+                <div class="path-stage">
+                    <div class="path-badge badge-easy"></div>
+                    <h3>Beginner</h3>
+                    <p>Start with fundamental concepts and basic problem-solving techniques.</p>
+                </div>
+                <div class="path-arrow">→</div>
+                <div class="path-stage">
+                    <div class="path-badge badge-ave"></div>
+                    <h3>Intermediate</h3>
+                    <p>Build on your foundation with intermediate complexity problems.</p>
+                </div>
+                <div class="path-arrow">→</div>
+                <div class="path-stage">
+                    <div class="path-badge badge-diff"></div>
+                    <h3>Expert</h3>
+                    <p>Master advanced concepts and tackle challenging problems with confidence.</p>
+                </div>
+            </div>
+            <p class="path-cta">Ready to start? <a href="quiz/quiz.html">Take your first quiz</a> or <a href="library.html">explore the reviewer library</a>!</p>
+        </section>    </main>
+
+
+    <footer>
+        &copy; 2026 Mathalik. All Rights Reserved.
+    </footer>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3 id="modal-title"></h3>
+            <form id="auth-form" onsubmit="handleAuth(event)">
+                <input type="text" id="username" placeholder="Username or Email" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit">Submit</button>
+            </form>
+            <p class="modal-success" id="modal-message" style="display: none; color: #10b981; margin-top: 1rem; font-weight: 600;"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

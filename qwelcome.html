@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATHalik - Mock Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+     <link rel="icon" type="image/png" href="malog.png">
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Poppins', Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #f4f6fb 0%, #e8f1ff 100%);
+        color: #10213f;
+        padding: 2rem;
+      }
+
+      .container {
+        max-width: 900px;
+        width: 100%;
+        text-align: center;
+      }
+
+      .welcome-header {
+        animation: fadeInDown 0.8s ease;
+        margin-bottom: 1rem;
+      }
+
+      .welcome-header h1 {
+        font-size: 3.5rem;
+        color: #fe7a15;
+        margin-bottom: 0.5rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .welcome-header h2 {
+        font-size: 1.8rem;
+        color: #1b539d;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      .welcome-header p {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        max-width: 700px;
+        margin: 1rem auto;
+        color: #10213f;
+      }
+
+      .divider {
+        width: 100px;
+        height: 4px;
+        background: linear-gradient(90deg, #fe7a15, #ffbd59);
+        border-radius: 2px;
+        margin: 2rem auto;
+      }
+
+      .info-section {
+        background: white;
+        border-radius: 16px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        animation: slideInUp 0.8s ease 0.2s forwards;
+        opacity: 0;
+      }
+
+      .info-section h3 {
+        color: #fe7a15;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .info-section p {
+        color: #10213f;
+        font-size: 1rem;
+        line-height: 1.8;
+      }
+
+      .levels-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin: 2rem 0;
+      }
+
+      .level-card {
+        background: white;
+        border-radius: 16px;
+        padding: 2rem 1.5rem;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        animation: slideInUp 0.6s ease;
+        border: 2px solid transparent;
+      }
+
+      .level-card:nth-child(1) {
+        animation-delay: 0.3s;
+      }
+
+      .level-card:nth-child(2) {
+        animation-delay: 0.4s;
+      }
+
+      .level-card:nth-child(3) {
+        animation-delay: 0.5s;
+      }
+
+      .level-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        border-color: #fe7a15;
+      }
+
+      .level-icon {
+        font-size: 3rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .level-card h4 {
+        color: #1b539d;
+        font-size: 1.4rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .level-card p {
+        color: #10213f;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+      }
+
+      .difficulty-badge {
+        display: inline-block;
+        padding: 0.4rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: white;
+      }
+
+      .difficulty-badge.easy {
+        background: linear-gradient(135deg, #10b981, #34d399);
+      }
+
+      .difficulty-badge.average {
+        background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      }
+
+      .difficulty-badge.hard {
+        background: linear-gradient(135deg, #ef4444, #f87171);
+      }
+
+      .instructions {
+        background: linear-gradient(135deg, #fff8f0, #ffe8d6);
+        border-left: 5px solid #fe7a15;
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin: 2rem 0;
+        animation: slideInUp 0.8s ease 0.6s forwards;
+        opacity: 0;
+      }
+
+      .instructions h4 {
+        color: #1b539d;
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+      }
+
+      .instructions ul {
+        list-style: none;
+        text-align: left;
+      }
+
+      .instructions li {
+        color: #10213f;
+        padding: 0.5rem 0;
+        display: flex;
+        align-items: center;
+        font-size: 1rem;
+      }
+
+      .instructions li::before {
+        content: '✓';
+        display: inline-block;
+        width: 24px;
+        height: 24px;
+        background: linear-gradient(135deg, #fe7a15, #ffbd59);
+        color: white;
+        border-radius: 50%;
+        margin-right: 0.8rem;
+        text-align: center;
+        font-weight: bold;
+        font-size: 0.9rem;
+        flex-shrink: 0;
+      }
+
+      .cta-text {
+        font-size: 1.2rem;
+        color: #1b539d;
+        font-weight: 600;
+        margin-top: 2rem;
+        animation: fadeIn 0.8s ease 0.7s forwards;
+        opacity: 0;
+      }
+
+      .cta-text .highlight {
+        color: #fe7a15;
+        text-shadow: 0 0 8px rgba(254, 122, 21, 0.3);
+      }
+
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes slideInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .welcome-header h1 {
+          font-size: 2.5rem;
+        }
+
+        .welcome-header h2 {
+          font-size: 1.4rem;
+        }
+
+        .levels-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .level-card {
+          padding: 1.5rem 1rem;
+        }
+
+        .info-section {
+          padding: 1.5rem;
+        }
+      }
+    </style>
+</head>
+<body>
+    <div class="container">
+      <div class="welcome-header">
+        <h1>Welcome!</h1>
+        <h2>MATHalik Mock Quiz</h2>
+        <p>Test your understanding with our comprehensive quiz series. Choose your difficulty level and challenge yourself!</p>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="info-section">
+        <h3>How It Works</h3>
+        <p>Select a difficulty level from the sidebar menu to start. Each quiz contains 5 carefully crafted questions designed to test different aspects of the topic. You'll receive detailed explanations for each answer!</p>
+      </div>
+
+      <div class="levels-grid">
+        <div class="level-card">
+          <div class="level-icon">🟢</div>
+          <h4>Easy</h4>
+          <p>Perfect for beginners! Questions test basic concepts and formulas.</p>
+          <span class="difficulty-badge easy">Beginner</span>
+        </div>
+
+        <div class="level-card">
+          <div class="level-icon">🟡</div>
+          <h4>Average</h4>
+          <p>Intermediate challenges! Combine multiple concepts to solve problems.</p>
+          <span class="difficulty-badge average">Intermediate</span>
+        </div>
+
+        <div class="level-card">
+          <div class="level-icon">🔴</div>
+          <h4>Difficult</h4>
+          <p>Expert level! Complex problems requiring deep understanding.</p>
+          <span class="difficulty-badge hard">Advanced</span>
+        </div>
+      </div>
+
+      <div class="instructions">
+        <h4>Quiz Features</h4>
+        <ul>
+          <li>Real-time score tracking</li>
+          <li>Detailed explanations for every answer</li>
+          <li>Progress bar to monitor your completion</li>
+          <li>Helpful hints for each question</li>
+          <li>Performance-based feedback at the end</li>
+        </ul>
+      </div>
+
+      <div class="cta-text">
+        Select a topic and difficulty level from the <span class="highlight">sidebar menu</span> to begin!
+      </div>
+    </div>
+</body>
+</html>

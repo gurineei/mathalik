@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MATHalik</title>
+  <link rel="stylesheet" href="quiz.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="icon" type="image/png" href="malog.png">
+</head>
+
+<body>
+    <header>
+        <a href="home.html">
+          <img src="logo2.png" alt="MATHalik" width="150" height="60">
+        </a>
+        <nav>
+          <a href="home.html">Home</a>
+          <a href="library.html">Reviewer Library</a>
+          <a href="quiz.html" class="active">Mock Quiz</a>
+          <a href="contact.html">Contact Support</a>
+        </nav>
+      </header>
+    
+    <div class="sidenav">
+    <button class="dropdown-btn">Trigonometry</button>
+    <div class="dropdown-container">
+      <a href="#" data-src="teasy.html">Easy</a>
+      <a href="#" data-src="tave.html">Average</a>
+      <a href="#" data-src="tdiff.html">Difficult</a>
+    </div>
+
+    <button class="dropdown-btn">Basic Physics</button>
+    <div class="dropdown-container">
+      <a href="#" data-src="peasy.html">Easy</a>
+      <a href="#" data-src="pave.html">Average</a>
+      <a href="#" data-src="pdiff.html">Difficult</a>
+    </div>
+
+    <button class="dropdown-btn">Algebra</button>
+    <div class="dropdown-container">
+      <a href="#" data-src="aeasy.html">Easy</a>
+      <a href="#" data-src="aave.html">Average</a>
+      <a href="#" data-src="adiff.html">Difficult</a>
+    </div>
+
+    <button class="dropdown-btn">Analytical Geometry</button>
+    <div class="dropdown-container">
+      <a href="#" data-src="geasy.html">Easy</a>
+      <a href="#" data-src="gave.html">Average</a>
+      <a href="#" data-src="gdiff.html">Difficult</a>
+    </div>
+  </div>
+
+  <div class="main" id="quiz-container">
+    <iframe id="quiz-frame" src="qwelcome.html" frameborder="0" style="width:100%; height:80vh;"></iframe>
+  </div>
+
+  <footer>
+    &copy; 2026 Mathalik. All Rights Reserved.
+  </footer>
+
+  <script src="quiz.js"></script>
+
+</body>
+</html>

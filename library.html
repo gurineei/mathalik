@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MATHalik</title>
+    <link rel="stylesheet" href="library.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="icon" type="image/png" href="malog.png" />
+  </head>
+
+  <body>
+    <header>
+      <a href="home.html">
+        <img src="logo2.png" alt="MATHalik" width="150" height="60" />
+      </a>
+      <nav>
+        <a href="home.html">Home</a>
+        <a href="library.html" class="active">Reviewer Library</a>
+        <a href="quiz.html">Mock Quiz</a>
+        <a href="contact.html">Contact Support</a>
+      </nav>
+    </header>
+
+    <div class="sidenav">
+      <button class="dropdown-btn">
+        Trigonometry
+        <i class="fa fa-caret-down"></i>
+      </button>
+      <div class="dropdown-container">
+        <a href="#" data-target="trig-intro">Introduction</a>
+        <a href="#" data-target="trig-ratios">Trigonometric Ratios</a>
+        <a href="#" data-target="trig-identities">Basic Identities</a>
+      </div>
+
+      <button class="dropdown-btn">Basic Physics</button>
+      <div class="dropdown-container">
+        <a href="#" data-target="phy-intro">Introduction</a>
+        <a href="#" data-target="phy-motion">Motion</a>
+        <a href="#" data-target="phy-force">Force</a>
+      </div>
+
+      <button class="dropdown-btn">Algebra</button>
+      <div class="dropdown-container">
+        <a href="#" data-target="alg-intro">Introduction</a>
+        <a href="#" data-target="alg-linear">Linear Equations</a>
+        <a href="#" data-target="alg-quadratic">Quadratic Equations</a>
+      </div>
+
+      <button class="dropdown-btn">Analytical Geometry</button>
+      <div class="dropdown-container">
+        <a href="#" data-target="geo-intro">Introduction</a>
+        <a href="#" data-target="geo-distance">Distance Formula</a>
+        <a href="#" data-target="geo-slope">Slope of a Line</a>
+      </div>
+    </div>
+
+    <div class="main" id="content">
+      <div id="welcome" class="topic-content">
+        <h2>Welcome to the Reviewer Library!</h2>
+        <p>Select a topic from the side menu to start learning.</p>
+      </div>
+
+      <div id="trig-intro" class="topic-content hidden">
+        <div class="flashcard">
+          <h4>What is Trigonometry?</h4>
+          <p>
+            Trigonometry studies relationships between angles and sides of
+            triangles. It is used in navigation, engineering, physics,
+            astronomy, and architecture.
+          </p>
+        </div>
+
+        <div class="flashcard">
+          <h4>Right Triangle Concept</h4>
+          <p>
+            A right triangle has one angle equal to 90°. The longest side is the
+            <strong>hypotenuse</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div id="trig-ratios" class="topic-content hidden">
+        <div class="flashcard">
+          <h4>Sine Ratio</h4>
+          <p>Represents ratio of opposite side to hypotenuse.</p>
+          <div class="formula">sin θ = Opposite / Hypotenuse</div>
+
+          <div class="example">
+            Find sin θ if opposite = 6 and hypotenuse = 10
+            <br />
+            <button class="show-solution">Show Solution</button>
+            <div class="solution">sin θ = 6/10 = 0.6</div>
+          </div>
+        </div>
+
+        <div class="flashcard">
+          <h4>Cosine Ratio</h4>
+          <div class="formula">cos θ = Adjacent / Hypotenuse</div>
+
+          <div class="example">
+            Adjacent = 8, Hypotenuse = 10
+            <br />
+            <button class="show-solution">Show Solution</button>
+            <div class="solution">cos θ = 8/10 = 0.8</div>
+          </div>
+        </div>
+
+        <div class="flashcard">
+          <h4>Tangent Ratio</h4>
+          <div class="formula">tan θ = Opposite / Adjacent</div>
+
+          <div class="example">
+            Opposite = 3, Adjacent = 4
+            <br />
+            <button class="show-solution">Show Solution</button>
+            <div class="solution">tan θ = 3/4 = 0.75</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="trig-identities" class="topic-content hidden">
+        <div class="flashcard">
+          <h4>Pythagorean Identity</h4>
+          <div class="formula">sin²θ + cos²θ = 1</div>
+          <p>This identity helps simplify trig equations.</p>
+
+          <div class="example">
+            If sin θ = 0.6 find cos θ
+            <br />
+            <button class="show-solution">Show Solution</button>
+            <div class="solution">cos θ = √(1 − 0.36) = √0.64 = 0.8</div>
+          </div>
+        </div>
+
+        <div class="flashcard">
+          <h4>Tangent Identity</h4>
+          <div class="formula">1 + tan²θ = sec²θ</div>
+        </div>
+      </div>
+
+      <div id="phy-intro" class="topic-content hidden">
+        <div class="flashcard">
+            <h4>Introduction to Physics</h4>
+            <p>
+            Physics is the study of matter, energy, motion, and forces. It
+            explains how objects move and interact in the universe.
+            </p>
+
+            <div class="example">
+                <p>
+                <strong>Example Problem:</strong><br />
+                A car travels 100 meters in 5 seconds. What is its speed?
+                </p>
+                <button class="show-solution">Show Solution</button>
+                <div class="solution">Speed = Distance ÷ Time = 100 ÷ 5 = <strong>20 m/s</strong></div>
+            </div>
+        </div>
+      </div>
+
+      <div id="phy-motion" class="topic-content hidden">
+        <div class="flashcard">
+          <h4>Motion</h4>
+          <p>Motion describes the change in position of an object over time.</p>
+
+          <ul>
+            <li>Speed = Distance / Time</li>
+            <li>Velocity = Speed with direction</li>
+          </ul>
+
+          <div class="example">
+            <p><strong>Example:</strong><br />
+            A runner moves 50 m in 10 s.</p>
+            <button class="show-solution">Show Solution</button>
+            <div class="solution">Speed = 5 m/s</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="phy-force" class="topic-content hidden">
+        <div class="flashcard">
+          <h4>Force</h4>
+          <p>Force is a push or pull acting on an object.</p>
+
+          <ul>
+            <li>Formula: F = ma</li>
+          </ul>
+
+          <div class="example">
+            <p><strong>Example:</strong><br />
+            Mass = 2 kg, Acceleration = 3 m/s²</p>
+            <button class="show-solution">Show Solution</button>
+            <div class="solution">F = 2 x 3 = <strong>6 Newtons</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="alg-intro" class="topic-content hidden">
+        <div class="flashcard">
+          <h4>Introduction to Algebra</h4>
+          <p>
+            Algebra uses symbols and variables to represent numbers and
+            relationships.
+          </p>
+
+          <div class="example">
+            <p><strong>Example:</strong><br />
+            Solve: x + 5 = 12</p>
+            <button class="show-solution">Show Solution</button>
+            <div class="solution">x = 7</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="alg-linear" class="topic-content hidden">
+        <div class="flashcard">
+          <h4>Linear Equations</h4>
+          <p>Linear equations have variables with exponent 1.</p>
+
+          <div class="example">
+            <p><strong>Example:</strong><br />
+            2x + 4 = 10</p>
+            <button class="show-solution">Show Solution</button>
+            <div class="solution">2x = 6<br />
+            x = <strong>3</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="alg-quadratic" class="topic-content hidden">
+        <div class="flashcard">
+          <h4>Quadratic Equations</h4>
+          <p>Quadratic equations have highest exponent 2.</p>
+
+          <div class="example">
+            <p><strong>Example:</strong><br />
+            x² - 9 = 0</p>
+            <button class="show-solution">Show Solution</button>
+            <div class="solution">x = ±3</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="geo-intro" class="topic-content hidden">
+        <div class="flashcard">
+          <h4>Introduction to Analytical Geometry</h4>
+          <p>This branch studies geometric figures using coordinates.</p>
+
+          <div class="example">
+            <p><strong>Example:</strong><br />
+            Plot point (2,3).</p>
+            <p>This means move 2 units right and 3 units up.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="geo-distance" class="topic-content hidden">
+        <div class="flashcard">
+          <h4>Distance Formula</h4>
+          <p>Distance between two points:</p>
+
+          <div class="formula">d = √[(x₂−x₁)² + (y₂−y₁)²]</div>
+
+          <div class="example">
+            <p><strong>Example:</strong><br />
+            Find distance between (1,2) and (4,6)</p>
+            <button class="show-solution">Show Solution</button>
+            <div class="solution">d = √[(3)² + (4)²] = √25 = <strong>5</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="geo-slope" class="topic-content hidden">
+        <div class="flashcard">
+          <h4>Slope of a Line</h4>
+          <p>Slope shows steepness of a line.</p>
+
+          <div class="formula">m = (y₂ − y₁)/(x₂ − x₁)</div>
+
+          <div class="example">
+            <p><strong>Example:</strong><br />
+            Points (2,1) and (6,5)</p>
+            <button class="show-solution">Show Solution</button>
+            <div class="solution">m = 4/4 = <strong>1</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>&copy; 2026 Mathalik. All Rights Reserved.</footer>
+
+    <script src="library_dm.js"></script>
+  </body>
+</html>

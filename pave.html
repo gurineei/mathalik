@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Average Physics Quiz</title>
+    <link rel="icon" type="image/png" href="malog.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", Arial, sans-serif;
+        background: linear-gradient(135deg, #f4f6fb 0%, #e8f1ff 100%);
+        color: #10213f;
+        padding: 2rem 1rem;
+        line-height: 1.6;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 2rem;
+        animation: fadeInDown 0.6s ease;
+      }
+
+      .header h1 {
+         color: #fe7a15;
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .header p {
+        color: #1b539d;
+        font-size: 1.1rem;
+        font-weight: 500;
+      }
+
+      .progress-bar {
+        background: #e0e0e0;
+        height: 8px;
+        border-radius: 10px;
+        margin-bottom: 2rem;
+        overflow: hidden;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .progress-fill {
+        background: linear-gradient(90deg, #f59e0b, #fbbf24);
+        height: 100%;
+        width: 0%;
+        transition: width 0.3s ease;
+      }
+
+      .score-display {
+        text-align: center;
+        font-size: 1rem;
+        color: #1b539d;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+      }
+
+      .question {
+        background: white;
+        padding: 1.8rem;
+        margin-bottom: 2rem;
+        border-radius: 16px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        border-left: 5px solid #f59e0b;
+        animation: slideInUp 0.5s ease;
+        transition: all 0.3s ease;
+      }
+
+      .question:hover {
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        transform: translateY(-2px);
+      }
+
+      .question.answered {
+        background: linear-gradient(135deg, #f8f9ff, #f0f5ff);
+      }
+
+      .question-number {
+        display: inline-block;
+        background: linear-gradient(135deg, #f59e0b, #fbbf24);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-weight: 700;
+        margin-bottom: 0.8rem;
+        font-size: 0.9rem;
+      }
+
+      .question p {
+        font-weight: 600;
+        color: #10213f;
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        line-height: 1.6;
+      }
+
+      .hint {
+        background: #fff8f0;
+        padding: 0.8rem;
+        border-left: 4px solid #fbbf24;
+        border-radius: 4px;
+        margin-bottom: 1rem;
+        font-size: 0.95rem;
+        color: #10213f;
+        display: none;
+        animation: slideIn 0.3s ease;
+      }
+
+      .hint.show {
+        display: block;
+      }
+
+      .options {
+        display: flex;
+        flex-direction: column;
+        margin-top: 1rem;
+        gap: 0.8rem;
+      }
+
+      .options button {
+        padding: 1rem 1.5rem;
+        font-size: 1rem;
+        border-radius: 12px;
+        border: 2px solid transparent;
+        cursor: pointer;
+        background: linear-gradient(135deg, #fe7a15, #ffbd59);
+        color: white;
+        font-weight: 600;
+        transition: opacity 0.2s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .options button:hover {
+        opacity: 0.9;
+      }
+
+      .options button:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+      }
+
+      .options button.correct-answer {
+        background: linear-gradient(135deg, #10b981, #34d399);
+        border-color: #10b981;
+      }
+
+      .options button.wrong-answer {
+        background: linear-gradient(135deg, #ef4444, #f87171);
+        border-color: #ef4444;
+      }
+
+      .feedback {
+        margin-top: 1rem;
+        padding: 1rem;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        font-weight: 500;
+        display: none;
+        animation: fadeIn 0.3s ease;
+      }
+
+      .feedback.show {
+        display: block;
+      }
+
+      .correct {
+        background: #d1fae5;
+        color: #065f46;
+        border-left: 4px solid #10b981;
+      }
+
+      .wrong {
+        background: #fee2e2;
+        color: #742a2a;
+        border-left: 4px solid #ef4444;
+      }
+
+      .explanation {
+        margin-top: 0.5rem;
+        font-style: italic;
+        opacity: 0.9;
+      }
+
+      .quiz-complete {
+        text-align: center;
+        background: linear-gradient(135deg, #f59e0b, #fbbf24);
+        color: white;
+        padding: 2rem;
+        border-radius: 16px;
+        display: none;
+        animation: scaleIn 0.5s ease;
+      }
+
+      .quiz-complete.show {
+        display: block;
+      }
+
+      .quiz-complete h3 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+      }
+
+      .final-score {
+        font-size: 3rem;
+        font-weight: 700;
+        margin: 1rem 0;
+      }
+
+      .quiz-complete p {
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .restart-btn {
+        background: white;
+        color: #f59e0b;
+        border: none;
+        padding: 0.8rem 2rem;
+        font-size: 1rem;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .restart-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+      }
+
+      .button-container {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 1.5rem;
+        flex-wrap: wrap;
+      }
+
+      .back-btn {
+        background: #f59e0b;
+        color: white;
+        border: none;
+        padding: 0.8rem 2rem;
+        font-size: 1rem;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .back-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+      }
+
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes slideInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateX(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes scaleIn {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .header h1 {
+          font-size: 1.8rem;
+        }
+
+        .question {
+          padding: 1.2rem;
+        }
+
+        .question p {
+          font-size: 1rem;
+        }
+
+        .options button {
+          padding: 0.8rem 1rem;
+          font-size: 0.95rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>Physics</h1>
+        <p>Test Your Intermediate Physics Knowledge</p>
+      </div>
+
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="score-display" id="scoreDisplay">Score: 0/5</div>
+
+      <div class="question" id="q1">
+        <div class="question-number">Question 1 of 5</div>
+        <p>A ball is thrown vertically upward with an initial velocity of 20 m/s. What is the maximum height it reaches? (Take g = 10 m/s²)</p>
+        <div class="hint" id="hint1">
+          💡 <strong>Hint:</strong> Use the kinematic equation: v² = u² - 2gh, where v = 0 at maximum height
+        </div>
+        <div class="options">
+          <button data-answer="wrong">10 m</button>
+          <button data-answer="correct">20 m</button>
+          <button data-answer="wrong">30 m</button>
+          <button data-answer="wrong">40 m</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="question" id="q2">
+        <div class="question-number">Question 2 of 5</div>
+        <p>A 5 kg mass is pulled across a frictionless surface by a force of 20 N. What is its kinetic energy after traveling 10 m?</p>
+        <div class="hint" id="hint2">
+          💡 <strong>Hint:</strong> Use work-energy theorem: W = ΔKE, and KE = ½mv²
+        </div>
+        <div class="options">
+          <button data-answer="wrong">100 J</button>
+          <button data-answer="correct">200 J</button>
+          <button data-answer="wrong">300 J</button>
+          <button data-answer="wrong">400 J</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="question" id="q3">
+        <div class="question-number">Question 3 of 5</div>
+        <p>Two objects with masses 2 kg and 3 kg collide and stick together. If the first object moves at 10 m/s and the second is at rest, what is their final velocity?</p>
+        <div class="hint" id="hint3">
+          💡 <strong>Hint:</strong> Conservation of momentum: m₁u₁ + m₂u₂ = (m₁ + m₂)v
+        </div>
+        <div class="options">
+          <button data-answer="correct">4 m/s</button>
+          <button data-answer="wrong">5 m/s</button>
+          <button data-answer="wrong">6 m/s</button>
+          <button data-answer="wrong">8 m/s</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="question" id="q4">
+        <div class="question-number">Question 4 of 5</div>
+        <p>A wheel rotates with angular velocity ω = 4 rad/s. If the radius is 0.5 m, what is the linear velocity at the edge?</p>
+        <div class="hint" id="hint4">
+          💡 <strong>Hint:</strong> Linear velocity: v = ωr, where ω is angular velocity and r is radius
+        </div>
+        <div class="options">
+          <button data-answer="wrong">1 m/s</button>
+          <button data-answer="correct">2 m/s</button>
+          <button data-answer="wrong">4 m/s</button>
+          <button data-answer="wrong">8 m/s</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="question" id="q5">
+        <div class="question-number">Question 5 of 5</div>
+        <p>A simple harmonic oscillator has amplitude 5 cm and frequency 10 Hz. What is the maximum velocity?</p>
+        <div class="hint" id="hint5">
+          💡 <strong>Hint:</strong> Maximum velocity: v_max = ωA, where ω = 2πf
+        </div>
+        <div class="options">
+          <button data-answer="wrong">2π m/s</button>
+          <button data-answer="wrong">3π m/s</button>
+          <button data-answer="correct">π m/s</button>
+          <button data-answer="wrong">5π m/s</button>
+        </div>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="quiz-complete" id="quizComplete">
+        <h3>🎉 Congratulations! Quiz Complete!</h3>
+        <div class="final-score" id="finalScore">0/5</div>
+        <p id="performanceMessage">Great effort!</p>
+        <div class="button-container">
+          <button class="restart-btn" onclick="location.reload()">Take Quiz Again</button>
+          <button class="back-btn" onclick="window.location.href='qwelcome.html'">Back to Topics</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="pavez.js"></script>
+  </body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATHalik</title>
+    <link rel="stylesheet" href="contact.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="icon" type="image/png" href="malog.png">
+</head>
+<body>
+
+    <header>
+        <a href="home.html"> 
+        <img src="logo2.png" alt="MATHalik" width="150px" height="60px">
+        </a>
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="library.html">Reviewer Library</a>
+            <a href="quiz.html">Mock Quiz</a>
+            <a href="contact.html" class="active">Contact Support</a>
+        </nav>
+    </header>
+
+    <main class="contact-main">
+
+        <section class="contact-hero">
+            <h1>Get in Touch</h1>
+            <p>We're here to support your learning journey. Have questions? We'd love to hear from you.</p>
+        </section>
+
+        <section class="contact-info-section">
+            <div class="contact-cards">
+                <div class="contact-card">
+                    <div class="card-icon">📧</div>
+                    <h3>Email</h3>
+                    <p>yaca.iroy.swu@phinmaed.com</p>
+                    <a href="mailto:yaca.iroy.swu@phinmaed.com" class="card-link">Send Email →</a>
+                </div>
+                <div class="contact-card">
+                    <div class="card-icon">📱</div>
+                    <h3>Phone</h3>
+                    <p>+63 961 449 1532</p>
+                    <a href="tel:+639614491532" class="card-link">Call Us →</a>
+                </div>
+                <div class="contact-card">
+                    <div class="card-icon">⏰</div>
+                    <h3>Office Hours</h3>
+                    <p>Mon - Fri: 9:00 AM - 6:00 PM</p>
+                    <p class="small">Sat - Sun: Closed</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-form-section">
+            <div class="form-wrapper">
+                <div class="form-content">
+                    <div class="form-header">
+                        <h2>Send us a Message</h2>
+                        <p>Fill out the form below and we'll get back to you within 24 hours.</p>
+                    </div>
+                    <form id="contact-form" onsubmit="handleContactForm(event)">
+                        <div class="form-group">
+                            <input type="text" id="name" placeholder="Your Name *" required />
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" placeholder="Your Email *" required />
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="subject" placeholder="Subject *" required />
+                        </div>
+                        <div class="form-group">
+                            <select id="category" required>
+                                <option value="">Select Category *</option>
+                                <option value="technical">Technical Issue</option>
+                                <option value="feedback">Feedback</option>
+                                <option value="question">Question</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" rows="5" placeholder="Your Message *" required></textarea>
+                        </div>
+                        <div id="form-message" class="form-message"></div>
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <footer>
+        &copy; 2026 Mathalik. All Rights Reserved.
+    </footer>
+
+    <script>
+
+        function handleContactForm(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const subject = document.getElementById('subject').value.trim();
+            const category = document.getElementById('category').value;
+            const message = document.getElementById('message').value.trim();
+            const messageDiv = document.getElementById('form-message');
+            
+    
+            if (!name || !email || !subject || !category || !message) {
+                messageDiv.className = 'form-message error';
+                messageDiv.textContent = 'Please fill in all required fields.';
+                return;
+            }
+            
+     
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                messageDiv.className = 'form-message error';
+                messageDiv.textContent = 'Please enter a valid email address.';
+                return;
+            }
+            
+            messageDiv.className = 'form-message success';
+            messageDiv.textContent = 'Message sent successfully! We will get back to you soon.';
+            
+            setTimeout(() => {
+                document.getElementById('contact-form').reset();
+                messageDiv.className = 'form-message';
+                messageDiv.textContent = '';
+            }, 2000);
+        }
+
+    </script>
+</body>
+</html>
